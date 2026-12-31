@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>For Bashiroh 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--cream:#fff4e6;--peach:#ffb08a;--rose:#ff7f8f;--gold:#ffd089;--ink:#3b1f24}
+html,body{height:100%;overflow:hidden}
+body{color:var(--cream);font:400 1.03rem/1.75 Inter,sans-serif;background:linear-gradient(160deg,#2a0f1f,#5a1f30,#8a3b32,#3a1530);background-size:300% 300%;animation:sky 24s ease infinite alternate}
+@keyframes sky{to{background-position:100% 100%}}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.2;text-wrap:balance}
+#backs,#backs div{position:fixed;inset:0;overflow:hidden}
+#backs div{background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+#backs div.show{opacity:1;animation:drift 14s ease-in-out infinite alternate}
+#backs::after{content:"";position:absolute;inset:0;background:linear-gradient(#1d0a1640,#1d0a1600 30%,#1d0a1600 70%,#1d0a16a0)}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-2%)}}
+canvas{position:fixed;inset:0;pointer-events:none}
+#embers{z-index:0}#sparks{z-index:30}
+.hand{font-family:Caveat,cursive;font-size:1.6rem;color:var(--gold)}
+button{border:0;border-radius:99px;padding:13px 28px;font:600 1rem Inter,sans-serif;color:var(--ink);background:linear-gradient(100deg,var(--gold),var(--peach),var(--rose));cursor:pointer}
+button:active{transform:scale(.95)}
+
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:24px;background:radial-gradient(circle,#6b2636,#1d0a16 75%);transition:opacity .9s .9s,visibility .9s .9s}
+#intro.gone{opacity:0;visibility:hidden}
+#env{position:relative;width:260px;height:170px;background:#f3d3b4;border-radius:10px;box-shadow:0 30px 70px #0008,0 0 70px #ffb08a55;animation:float 3.5s ease-in-out infinite;cursor:pointer;perspective:700px;padding:0}
+#env::after{content:"";position:absolute;inset:0;border-radius:10px;background:#fbe3cb;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{position:absolute;inset:0 0 auto;height:100px;background:#e9bd9a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.seal{position:absolute;left:50%;top:76px;translate:-50% 0;width:48px;height:48px;border-radius:50%;background:#b4324a;z-index:4;display:grid;place-items:center;font-size:1.3rem;transition:opacity .3s}
+.paper{position:absolute;left:18px;right:18px;top:12px;height:140px;background:#fffaf2;border-radius:6px;z-index:1;color:var(--ink);text-align:center;padding-top:14px;transition:transform .8s .5s}
+#intro.opening .flap{transform:rotateX(180deg);z-index:0}
+#intro.opening .seal{opacity:0}
+#intro.opening .paper{transform:translateY(-90px)}
+@keyframes float{50%{translate:0 -12px}}
+
+#deck{position:relative;z-index:1;display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:46px 20px 108px}
+.inner{margin:auto;width:100%;max-width:500px;text-align:center}
+.slide .inner>*{opacity:0;transform:translateY(34px) scale(.96);filter:blur(8px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.slide.on .inner>*{opacity:1;transform:none;filter:none}
+.slide.on .inner>*:nth-child(2){transition-delay:.18s}
+.slide.on .inner>*:nth-child(3){transition-delay:.36s}
+.emoji{font-size:3rem;filter:drop-shadow(0 0 18px #ffd089aa)}
+h2{font-size:1.85rem;margin:6px 0 18px;text-shadow:0 2px 16px #000c}
+.text{text-align:left;padding:24px 20px;border-radius:26px;background:linear-gradient(150deg,#2a0f1fb3,#2a0f1f8c);border:1px solid #ffd08940;box-shadow:0 24px 60px #0005;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.text p+p{margin-top:16px}
+
+.polaroid{position:relative;width:min(300px,78vw,42dvh);margin:0 auto;background:var(--cream);padding:12px 12px 62px;border-radius:8px;box-shadow:0 34px 70px #0008}
+.slide.on .inner>.polaroid{transform:rotate(var(--tilt))}
+.polaroid::before{content:"";position:absolute;top:-13px;left:50%;translate:-50%;width:100px;height:28px;background:#ffd089aa;rotate:-3deg;z-index:2}
+.frame{overflow:hidden;border-radius:4px;aspect-ratio:4/5;display:grid;place-items:center;background:#f3d3b4;color:var(--ink)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.on .frame img{animation:zoom 9s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.14)}}
+.polaroid span{position:absolute;left:8px;right:8px;bottom:14px;color:var(--ink);font-family:Caveat,cursive;font-size:1.5rem}
+
+#bar{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:3px;z-index:5}
+#bar i{flex:1;height:3px;border-radius:3px;background:#ffffff30;transition:.4s}
+#bar i.done{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1d0a16dd)}
+#back,#music{background:#ffffff1c;color:var(--cream)}
+#music{padding:13px 17px}
+.heart{position:fixed;z-index:25;pointer-events:none;animation:rise 1.3s ease-out forwards}
+@keyframes rise{to{transform:translateY(-120px) scale(1.7);opacity:0}}
+#party{margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;filter:none!important}canvas,.heart{display:none}}
+
+.flip{width:100%;max-width:360px;margin:0 auto;perspective:1200px;cursor:pointer}
+.card{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.flip.flipped .card{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;border:10px solid var(--cream);border-radius:18px;outline:2px solid var(--gold);outline-offset:4px;box-shadow:0 30px 60px #000a;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:#1d0a1640;text-shadow:0 2px 12px #000}
+.front h2{margin:12px 0}
+.back{transform:rotateY(180deg);background:#fff8eef2;color:var(--ink);text-align:left;font-size:1rem;line-height:1.65}
+.back p+p{margin-top:14px}
+.hint{font-family:Caveat,cursive;font-size:1.4rem;color:var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.flip .card{transform-style:flat}.flip .back{visibility:hidden;transform:none}.flip.flipped .back{visibility:visible;backface-visibility:visible}.flip.flipped .front{visibility:hidden}}
+</style>
+</head>
+<body>
+<div id="backs"><div></div><div></div></div>
+<canvas id="embers"></canvas><canvas id="sparks"></canvas>
+<div id="intro">
+  <p class="hand">For Bashiroh, with care</p>
+  <button id="env" aria-label="Open your letter">
+    <span class="paper hand">my dear Bashiroh…</span><span class="flap"></span><span class="seal">🤍</span>
+  </button>
+  <p>Tap the envelope</p>
+</div>
+<div id="bar"></div>
+<main id="deck"></main>
+<nav><button id="back">Back</button><button id="music" hidden aria-label="Music">🔈</button><button id="next">Next</button></nav>
+<audio id="song" loop preload="auto"></audio>
+<script>
+// ===== Photo captions: photo1.jpg gets the first one, and so on =====
+const captions = ["My dear Bashiroh","That smile ✨","Good times 😂","Simply you 🌻","One for the memories","Here's to more 🤍"];
+
+const slides = [   // [heading, emoji, text] - a blank line starts a new paragraph
+["Bashirohhhhhhhh! ❤️😂","💌",`So, apparently, stickers are no longer acceptable, and I’m now required to submit a proper epistle before the year runs out. I see you. 😂`],
+["Before 2026 ends","✨",`But honestly, I wouldn’t want 2026 to end without taking a moment to appreciate you and the little, not-so-little role you’ve played in making this year memorable.
+
+I’ve been thinking about our conversations, the things we’ve experienced, the laughter, the occasional drama and the different moments we’ve shared since we first started talking.`],
+["How it grew","🤝",`It’s interesting how a friendship can be built through seemingly ordinary interactions. One minute we’re having random conversations, the next we’re checking on each other, celebrating milestones, sharing concerns and somehow becoming part of each other’s everyday experiences.`],
+["Little beginnings","😂",`I remember the little beginnings, the banter, your ability to allegedly sense lies from afar 😂, and some of our conversations that could easily have been turned into comedy skits.
+
+I also remember how you once said you hoped never to meet a man who needed reminders before knowing that he loved you. I found that particularly interesting because, beyond the humour, I think it says something about you. You appreciate intentionality. You appreciate people who are thoughtful enough to show that they care without always needing to be prompted.
+
+And I hope you know that I appreciate that about you too.`],
+["That June message","💬",`This year wasn’t just about the funny conversations, though.
+
+One moment I particularly cherish was your message to me in June. I honestly don’t think you realise how much that message meant to me. You took the time to acknowledge the kind of person you thought I was, the way I related with people and the importance of remembering that even people who appear strong need care and compassion too.
+
+I remember reading it and wondering what I had done to deserve such beautiful words. It was incredibly thoughtful, and I want you to know that I haven’t forgotten it.`],
+["Kindness returned","🫶",`Sometimes, people see the things we do for others but don’t necessarily think about what it takes to keep showing up. You reminded me that it’s okay to be on the receiving end of kindness too. Thank you for that.`],
+["Moves and transitions","🧳",`Then came all the transitions and movements that defined much of this year. Our NYSC experiences, the travels, the uncertainty of what came next, the different places life was taking us and the occasional frustrations that came with it.`],
+["That Bauchi night","🚌",`I remember checking in on you during your journey to Bauchi for orientation camp. I remember staying awake, following up and making sure you were alright, even at odd hours. And I remember how surprised you were that I could care that much. 😂
+
+I hope you eventually understood that it wasn’t anything extraordinary to me. Sometimes, when someone matters to you, looking out for them is simply the natural thing to do.`],
+["You looked out too","📱",`But I also remember how you checked on me during my own journey, asking whether I had eaten, whether I was tired and whether I had arrived safely. Those little gestures matter, and I appreciate that our friendship hasn’t been entirely one-sided when it comes to looking out for each other.
+
+I remember the congratulations, the pictures, the teasing, the conversations about work and career opportunities, and even the moments when NYSC seemed determined to test our patience. 😭`],
+["Rooting for you","🌱",`I know there were times when you had your own worries, especially around your examinations, PPA and employment opportunities. I hope you know that I genuinely want things to work out for you. I want to see you settle into something meaningful, grow professionally and find opportunities that recognise your abilities.`],
+["December","🎄",`And then December came with its own special moments.
+
+You complaining that I left you in Warri, threatening to collect money instead of accepting an apology, offering me rice and promising me your famous love portion. 😂
+
+I’m glad we got to spend Christmas together. Thank you for having me, for the hospitality, the warmth and for making the effort to see that I was comfortable. I appreciated it more than I probably expressed that day.`],
+["Those three days","😭",`And of course, I cannot forget how you complained that I had ignored you for three days. Apparently, I had abandoned you and was only remembering you when I needed something. 😭
+
+But seriously, Bashiroh, I hope you never mistake my occasional silence or inconsistency for a lack of affection. I know I can do better at checking in, and I don’t want to make excuses for that. You deserve to feel appreciated, not just through occasional grand gestures but through the little, consistent things too.`],
+["Being ourselves","🌻",`Looking back, I think one of the beautiful things about this friendship is that we’ve had room to be ourselves. We can tease each other, disagree, have serious conversations, express affection and still find our way back to laughter.
+
+I don’t take that for granted.`],
+["For your 2027","🚀",`As we step into 2027, I wish you a year that gives you plenty of reasons to be happy with yourself and proud of how far you’ve come.
+
+I hope your career takes the direction you’ve been hoping for. I hope the opportunities you’ve been pursuing finally materialise, and that you find yourself in rooms where your abilities are recognised and appreciated.
+
+I hope you experience new places, meet wonderful people, build meaningful relationships and discover more of what life has to offer.`],
+["What I wish you","🤍",`I hope you find the kind of love you’ve always spoken about: intentional, thoughtful, expressive and without having to constantly remind someone that you deserve to be loved.
+
+I hope you never have to shrink yourself to fit into spaces that don’t appreciate you, and I hope you always have the courage to pursue the things that make you happy.
+
+Above everything, I wish you good health, peace of mind, genuine happiness and the strength to navigate whatever the coming year brings.`],
+["Thank you","🌟",`Thank you for the kindness you’ve shown me, for remembering me, for checking on me, for celebrating me and for reminding me, through your actions and words, that I am appreciated.
+
+Thank you for being part of my 2026.
+
+I may not always get everything right, but I hope you know that I genuinely value having you in my life. And I hope we get to create even more beautiful memories in the coming year.`],
+["Stay you","😄",`Please, continue being your warm, funny, dramatic and occasionally troublesome self. 😂
+
+And may 2027 finally be the year you stop accusing me of abandoning you every three business days. 😭`],
+["Happy New Year, Bashiroh. ❤️","🥂",`Here’s to more life, more laughter, more beautiful experiences and a friendship that continues to give us reasons to be grateful.
+
+You are appreciated. Never forget that.`]
+];
+
+const $ = id => document.getElementById(id);
+const deck = $("deck"), bar = $("bar");
+let all = [], now = -1;
+const wrap = inner => `<section class="slide"><div class="inner">${inner}</div></section>`;
+const polaroid = (body, cap, i) => wrap(`<div class="polaroid" style="--tilt:${i%2 ? 3 : -3}deg"><div class="frame">${body}</div><span>${cap}</span></div>`);
+
+// find which photos were uploaded; missing ones are skipped
+const tryImg = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(src); im.onerror = () => ok(null); im.src = src; });
+// accepts .jpg or .jpeg, in small or capital letters
+const exists = async name => {
+  for (const ext of ["jpg","jpeg","JPG","JPEG"]) { const src = await tryImg(`${name}.${ext}`); if (src) return src; }
+  return null;
+};
+const load = i => exists(`photo${i+1}`);
+const findBgs = Promise.all(slides.map((s,i) => exists(`bg${i+1}`))).then(list => list.filter(Boolean));
+
+Promise.all([Promise.all(captions.map((c,i) => load(i))), findBgs]).then(([found, bgs]) => {
+  const pics = found.map((src,i) => [src, captions[i]]).filter(p => p[0]).map(([src,cap],n) => polaroid(`<img src="${src}" alt="Bashiroh">`, cap, n));
+  if (!pics.length) pics.push(polaroid("Her photos go here", captions[0], 0));
+  const backs = bgs.length ? bgs : found.filter(Boolean);
+  const pages = slides.map(([h,e,t], k) => wrap(`<div class="flip" role="button" tabindex="0"><div class="card">
+    <div class="face front"><div class="emoji">${e}</div><h2>${h}</h2><span class="hint">tap to flip</span></div>
+    <div class="face back">${t.split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join("")}</div>
+  </div></div>`).replace('class="slide"', `class="slide" data-bg="${backs.length ? backs[k % backs.length] : ""}"`));
+  // spread the photos evenly between the message slides
+  const gap = slides.length / (pics.length + 1);
+  for (let n = pics.length - 1; n >= 0; n--) pages.splice(Math.max(1, Math.round(gap*(n+1))), 0, pics[n]);
+  deck.innerHTML = pages.join("");
+  // frame slides sit on a soft, blurred-looking dark copy of their own photo
+  [...deck.children].forEach(s => { const im = s.querySelector(".frame img"); if (im) s.dataset.bg = im.getAttribute("src"); });
+  deck.lastElementChild.querySelector(".back").insertAdjacentHTML("beforeend", '<button id="party">Light up the sky 🎆</button>');
+  $("party").onclick = show;
+  all = [...deck.children];
+  bar.innerHTML = "<i></i>".repeat(all.length);
+  update();
+});
+
+let layer = 0, current = "";
+function setBg(src){
+  if (src === current) return;
+  current = src;
+  const layers = $("backs").children;
+  layers[layer].classList.remove("show");
+  layer = 1 - layer;
+  if (src) { layers[layer].style.backgroundImage = `url(${src})`; layers[layer].classList.add("show"); }
+}
+function update(){
+  const n = Math.round(deck.scrollLeft / deck.clientWidth);
+  if (n === now || !all.length) return;
+  now = n;
+  all.forEach((s,i) => s.classList.toggle("on", i === n));
+  setBg(all[n].dataset.bg);
+  [...bar.children].forEach((b,i) => b.classList.toggle("done", i <= n));
+  $("back").style.visibility = n ? "visible" : "hidden";
+  $("next").style.visibility = n < all.length-1 ? "visible" : "hidden";
+  if (n === all.length-1 && $("intro").classList.contains("gone")) show();
+}
+const go = i => deck.scrollTo({left: i * deck.clientWidth, behavior: "smooth"});
+deck.addEventListener("scroll", update);
+$("next").onclick = () => go(now+1);
+$("back").onclick = () => go(now-1);
+
+// optional music: upload song.mp3 and a button appears
+const song = $("song"), btn = $("music");
+song.oncanplay = () => btn.hidden = false;
+song.src = "song.mp3";
+const play = () => song.play().then(() => btn.textContent = "🔊").catch(() => {});
+btn.onclick = () => { if (song.paused) play(); else { song.pause(); btn.textContent = "🔈"; } };
+
+$("env").onclick = () => { play(); $("intro").classList.add("opening","gone"); setTimeout(() => burst(innerWidth/2, innerHeight/3), 1300); };
+
+// tap a card to flip it
+deck.addEventListener("click", e => { if (!e.target.closest("button")) e.target.closest(".flip")?.classList.toggle("flipped"); });
+deck.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("flip")) { e.preventDefault(); e.target.classList.toggle("flipped"); } });
+
+// tap anywhere on a slide for a floating heart
+deck.addEventListener("click", e => {
+  if (e.target.closest("button")) return;
+  const h = document.createElement("div");
+  h.className = "heart"; h.textContent = ["🤍","🧡","✨"][Math.random()*3|0];
+  h.style.left = e.clientX-10+"px"; h.style.top = e.clientY-20+"px";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 1300);
+});
+
+// warm floating lights and fireworks
+const bg = $("embers").getContext("2d"), fx = $("sparks").getContext("2d");
+function size(){ for (const c of [$("embers"), $("sparks")]) { c.width = innerWidth; c.height = innerHeight; } }
+addEventListener("resize", size); size();
+const dots = Array.from({length:45}, () => ({x:Math.random(), y:Math.random(), r:1+Math.random()*3, v:.0004+Math.random()*.0009}));
+let sparks = [];
+function burst(x,y){
+  const hue = 10 + Math.random()*40;
+  for (let i=0;i<70;i++){ const a = Math.random()*6.28, s = 1+Math.random()*4; sparks.push({x,y,dx:Math.cos(a)*s,dy:Math.sin(a)*s,life:1,hue}); }
+}
+function show(){ for (let i=0;i<7;i++) setTimeout(() => burst(innerWidth*(.15+Math.random()*.7), innerHeight*(.1+Math.random()*.4)), i*350); }
+(function frame(t){
+  bg.clearRect(0,0,innerWidth,innerHeight); fx.clearRect(0,0,innerWidth,innerHeight);
+  for (const d of dots){
+    d.y -= d.v; if (d.y < -.02) d.y = 1.02;
+    bg.beginPath(); bg.arc(d.x*innerWidth + Math.sin(t/1500+d.r*9)*12, d.y*innerHeight, d.r, 0, 7);
+    bg.fillStyle = "rgba(255,200,130,.55)"; bg.shadowBlur = 14; bg.shadowColor = "#ffb06a"; bg.fill();
+  }
+  sparks = sparks.filter(p => p.life > 0);
+  for (const p of sparks){
+    p.x += p.dx; p.y += p.dy; p.dy += .04; p.life -= .014;
+    fx.fillStyle = `hsla(${p.hue},100%,72%,${Math.max(p.life,0)})`; fx.fillRect(p.x,p.y,3,3);
+  }
+  requestAnimationFrame(frame);
+})(0);
+</script>
+</body>
+</html>
