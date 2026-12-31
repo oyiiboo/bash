@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>For Bashiroh 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--cream:#fff4e6;--peach:#ffb08a;--rose:#ff7f8f;--gold:#ffd089;--ink:#3b1f24}
+html,body{height:100%;overflow:hidden}
+body{color:var(--cream);font:400 1.03rem/1.75 Inter,sans-serif;background:linear-gradient(160deg,#2a0f1f,#5a1f30,#8a3b32,#3a1530);background-size:300% 300%;animation:sky 24s ease infinite alternate}
+@keyframes sky{to{background-position:100% 100%}}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.2;text-wrap:balance}
+#backs,#backs div{position:fixed;inset:0;overflow:hidden}
+#backs div{background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+#backs div.show{opacity:1;animation:drift 14s ease-in-out infinite alternate}
+#backs::after{content:"";position:absolute;inset:0;background:linear-gradient(#1d0a1640,#1d0a1600 30%,#1d0a1600 70%,#1d0a16a0)}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-2%)}}
+canvas{position:fixed;inset:0;pointer-events:none}
+#embers{z-index:0}#sparks{z-index:30}
+.hand{font-family:Caveat,cursive;font-size:1.6rem;color:var(--gold)}
+button{border:0;border-radius:99px;padding:13px 28px;font:600 1rem Inter,sans-serif;color:var(--ink);background:linear-gradient(100deg,var(--gold),var(--peach),var(--rose));cursor:pointer}
+button:active{transform:scale(.95)}
+
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:24px;background:radial-gradient(circle,#6b2636,#1d0a16 75%);transition:opacity .9s .9s,visibility .9s .9s}
+#intro.gone{opacity:0;visibility:hidden}
+#env{position:relative;width:260px;height:170px;background:#f3d3b4;border-radius:10px;box-shadow:0 30px 70px #0008,0 0 70px #ffb08a55;animation:float 3.5s ease-in-out infinite;cursor:pointer;perspective:700px;padding:0}
+#env::after{content:"";position:absolute;inset:0;border-radius:10px;background:#fbe3cb;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{position:absolute;inset:0 0 auto;height:100px;background:#e9bd9a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.seal{position:absolute;left:50%;top:76px;translate:-50% 0;width:48px;height:48px;border-radius:50%;background:#b4324a;z-index:4;display:grid;place-items:center;font-size:1.3rem;transition:opacity .3s}
+.paper{position:absolute;left:18px;right:18px;top:12px;height:140px;background:#fffaf2;border-radius:6px;z-index:1;color:var(--ink);text-align:center;padding-top:14px;transition:transform .8s .5s}
+#intro.opening .flap{transform:rotateX(180deg);z-index:0}
+#intro.opening .seal{opacity:0}
+#intro.opening .paper{transform:translateY(-90px)}
+@keyframes float{50%{translate:0 -12px}}
+
+#deck{position:relative;z-index:1;display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:46px 20px 108px}
+.inner{margin:auto;width:100%;max-width:500px;text-align:center}
+.slide .inner>*{opacity:0;transform:translateY(34px) scale(.96);filter:blur(8px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.slide.on .inner>*{opacity:1;transform:none;filter:none}
+.slide.on .inner>*:nth-child(2){transition-delay:.18s}
+.slide.on .inner>*:nth-child(3){transition-delay:.36s}
+.emoji{font-size:3rem;filter:drop-shadow(0 0 18px #ffd089aa)}
+h2{font-size:1.85rem;margin:6px 0 18px;text-shadow:0 2px 16px #000c}
+.text{text-align:left;padding:24px 20px;border-radius:26px;background:linear-gradient(150deg,#2a0f1fb3,#2a0f1f8c);border:1px solid #ffd08940;box-shadow:0 24px 60px #0005;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.text p+p{margin-top:16px}
+
+.polaroid{position:relative;width:min(300px,78vw,42dvh);margin:0 auto;background:var(--cream);padding:12px 12px 62px;border-radius:8px;box-shadow:0 34px 70px #0008}
+.slide.on .inner>.polaroid{transform:rotate(var(--tilt))}
+.polaroid::before{content:"";position:absolute;top:-13px;left:50%;translate:-50%;width:100px;height:28px;background:#ffd089aa;rotate:-3deg;z-index:2}
+.frame{overflow:hidden;border-radius:4px;aspect-ratio:4/5;display:grid;place-items:center;background:#f3d3b4;color:var(--ink)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.on .frame img{animation:zoom 9s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.14)}}
+.polaroid span{position:absolute;left:8px;right:8px;bottom:14px;color:var(--ink);font-family:Caveat,cursive;font-size:1.5rem}
+
+#bar{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:3px;z-index:5}
+#bar i{flex:1;height:3px;border-radius:3px;background:#ffffff30;transition:.4s}
+#bar i.done{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1d0a16dd)}
+#back,#music{background:#ffffff1c;color:var(--cream)}
+#music{padding:13px 17px}
+.heart{position:fixed;z-index:25;pointer-events:none;animation:rise 1.3s ease-out forwards}
+@keyframes rise{to{transform:translateY(-120px) scale(1.7);opacity:0}}
+#party{margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;filter:none!important}canvas,.heart{display:none}}
+
+.flip{width:100%;max-width:360px;margin:0 auto;perspective:1200px;cursor:pointer}
+.card{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.flip.flipped .card{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;border:10px solid var(--cream);border-radius:18px;outline:2px solid var(--gold);outline-offset:4px;box-shadow:0 30px 60px #000a;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:#1d0a1640;text-shadow:0 2px 12px #000}
+.front h2{margin:12px 0}
+.back{transform:rotateY(180deg);background:#fff8eef2;color:var(--ink);text-align:left;font-size:1rem;line-height:1.65}
+.back p+p{margin-top:14px}
+.hint{font-family:Caveat,cursive;font-size:1.4rem;color:var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.flip .card{transform-style:flat}.flip .back{visibility:hidden;transform:none}.flip.flipped .back{visibility:visible;backface-visibility:visible}.flip.flipped .front{visibility:hidden}}
+</style>
+</head>
+<body>
+<div id="backs"><div></div><div></div></div>
+<canvas id="embers"></canvas><canvas id="sparks"></canvas>
+<div id="intro">
+  <p class="hand">For Bashiroh, with care</p>
+  <button id="env" aria-label="Open your letter">
+    <span class="paper hand">my dear Bashiroh…</span><span class="flap"></span><span class="seal">🤍</span>
+  </button>
+  <p>Tap the envelope</p>
+</div>
+<div id="bar"></div>
+<main id="deck"></main>
+<nav><button id="back">Back</button><button id="music" hidden aria-label="Music">🔈</button><button id="next">Next</button></nav>
+<audio id="song" loop preload="auto"></audio>
+<script>
+// ===== Photo captions: photo1.jpg gets the first one, and so on =====
+const captions = ["My dear Bashiroh","That smile ✨","Good times 😂","Simply you 🌻","One for the memories","Here's to more 🤍"];
+
+const slides = [   // [heading, emoji, text] - a blank line starts a new paragraph
+["Bashirohhhhhhhhh! ❤️😂","💌",`I know I promised you an epistle, and I couldn’t possibly let the year run out without fulfilling that promise. So, please, find somewhere comfortable because this might take a little while. 😂`],
+["Looking back","✨",`As 2026 gradually comes to an end, I’ve been reflecting on the people, experiences and little moments that made the year what it was. And naturally, you found your way into those reflections.`],
+["Our friendship","🤝",`I’m genuinely grateful that our paths crossed and that we’ve had the opportunity to share another year of friendship. From our random conversations, the banter, the laughter, the occasional drama and all the little interactions in between, you’ve become someone whose presence I genuinely appreciate.`],
+["That Bauchi journey","🚌",`One particular memory that comes to mind is your journey to Bauchi for your NYSC orientation camp. I remember staying up and checking in on you, sometimes even late into the night, just to make sure you were alright and that the journey and everything surrounding your arrival were going smoothly.
+
+I remember how surprised you were that I could care that much. You even mentioned that you didn’t know I had that much care in me. 😂`],
+["What it showed","🌙",`But I think that moment says something worth remembering: sometimes, we don’t fully communicate how much we care about people until circumstances give us an opportunity to demonstrate it.
+
+I may not always be the person who expresses affection in the most obvious ways, and I certainly have my moments of disappearing into my own little world, but that doesn’t mean I don’t care. I hope that experience gave you a glimpse of that side of me.`],
+["I was glad to","🫶",`And honestly, I’m glad I could be there for you in that little way, especially at a time when you were travelling far from familiar surroundings and beginning another phase of your life.`],
+["The person you are","🌻",`Beyond that particular experience, I appreciate the person you are. Your warmth, your humour, your little peculiarities and the way you bring your personality into our interactions. Even when you’re being dramatic or making your usual demands for attention. 😂
+
+I hope you also recognise that you’re deserving of genuine care, consideration and kindness. Not just when things are difficult or when you need someone to check in on you, but in the ordinary moments of life too.`],
+["For your 2027","🚀",`As we approach another year, I want you to know that I genuinely wish you well. I hope 2027 brings you experiences that stretch your imagination, opportunities that take you closer to the things you desire, and accomplishments that remind you of how capable you are.`],
+["NYSC and beyond","🚪",`I hope NYSC opens doors and introduces you to experiences and people that contribute positively to your journey. I hope your personal ambitions begin to materialise, your efforts produce meaningful results, and you find happiness in the things that truly matter.`],
+["More importantly","💜",`More importantly, I hope you have a year in which you feel appreciated, supported, understood and loved. A year where you don’t have to question whether you’re making progress, whether you’re enough or whether beautiful things are still possible.`],
+["Thank you","🌟",`Thank you for being part of my 2026. Thank you for the conversations, the laughter, the memories and the opportunity to know you a little more with every passing season.
+
+I don’t take the people who make my life a little more interesting for granted, and you’re certainly one of them.`],
+["Into 2027","😭",`I look forward to more conversations, more laughter, more adventures and, hopefully, fewer allegations of abandonment in 2027. 😭😂
+
+Keep being your wonderful self, Bashiroh. Don’t lose your warmth, your spark or the things that make you uniquely you.`],
+["Happy New Year, my dear. ❤️","🥂",`May the coming year be kind to you in ways you don’t even anticipate.
+
+And yes, I hope you remember that there are people who genuinely care about you, even when they don’t always say it every day.`]
+];
+
+const $ = id => document.getElementById(id);
+const deck = $("deck"), bar = $("bar");
+let all = [], now = -1;
+const wrap = inner => `<section class="slide"><div class="inner">${inner}</div></section>`;
+const polaroid = (body, cap, i) => wrap(`<div class="polaroid" style="--tilt:${i%2 ? 3 : -3}deg"><div class="frame">${body}</div><span>${cap}</span></div>`);
+
+// find which photos were uploaded; missing ones are skipped
+const load = i => new Promise(ok => { const im = new Image(); im.onload = () => ok(i); im.onerror = () => ok(null); im.src = `photo${i+1}.jpg`; });
+
+const exists = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(src); im.onerror = () => ok(null); im.src = src; });
+const findBgs = Promise.all(slides.map((s,i) => exists(`bg${i+1}.jpg`))).then(list => list.filter(Boolean));
+
+Promise.all([Promise.all(captions.map((c,i) => load(i))), findBgs]).then(([found, bgs]) => {
+  const pics = found.filter(i => i !== null).map((i,n) => polaroid(`<img src="photo${i+1}.jpg" alt="Bashiroh">`, captions[i], n));
+  if (!pics.length) pics.push(polaroid("Her photos go here", captions[0], 0));
+  const backs = bgs.length ? bgs : found.filter(i => i !== null).map(i => `photo${i+1}.jpg`);
+  const pages = slides.map(([h,e,t], k) => wrap(`<div class="flip" role="button" tabindex="0"><div class="card">
+    <div class="face front"><div class="emoji">${e}</div><h2>${h}</h2><span class="hint">tap to flip</span></div>
+    <div class="face back">${t.split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join("")}</div>
+  </div></div>`).replace('class="slide"', `class="slide" data-bg="${backs.length ? backs[k % backs.length] : ""}"`));
+  // spread the photos evenly between the message slides
+  const gap = slides.length / (pics.length + 1);
+  for (let n = pics.length - 1; n >= 0; n--) pages.splice(Math.max(1, Math.round(gap*(n+1))), 0, pics[n]);
+  deck.innerHTML = pages.join("");
+  // frame slides sit on a soft, blurred-looking dark copy of their own photo
+  [...deck.children].forEach(s => { const im = s.querySelector(".frame img"); if (im) s.dataset.bg = im.getAttribute("src"); });
+  deck.lastElementChild.querySelector(".back").insertAdjacentHTML("beforeend", '<button id="party">Light up the sky 🎆</button>');
+  $("party").onclick = show;
+  all = [...deck.children];
+  bar.innerHTML = "<i></i>".repeat(all.length);
+  update();
+});
+
+let layer = 0, current = "";
+function setBg(src){
+  if (src === current) return;
+  current = src;
+  const layers = $("backs").children;
+  layers[layer].classList.remove("show");
+  layer = 1 - layer;
+  if (src) { layers[layer].style.backgroundImage = `url(${src})`; layers[layer].classList.add("show"); }
+}
+function update(){
+  const n = Math.round(deck.scrollLeft / deck.clientWidth);
+  if (n === now || !all.length) return;
+  now = n;
+  all.forEach((s,i) => s.classList.toggle("on", i === n));
+  setBg(all[n].dataset.bg);
+  [...bar.children].forEach((b,i) => b.classList.toggle("done", i <= n));
+  $("back").style.visibility = n ? "visible" : "hidden";
+  $("next").style.visibility = n < all.length-1 ? "visible" : "hidden";
+  if (n === all.length-1 && $("intro").classList.contains("gone")) show();
+}
+const go = i => deck.scrollTo({left: i * deck.clientWidth, behavior: "smooth"});
+deck.addEventListener("scroll", update);
+$("next").onclick = () => go(now+1);
+$("back").onclick = () => go(now-1);
+
+// optional music: upload song.mp3 and a button appears
+const song = $("song"), btn = $("music");
+song.oncanplay = () => btn.hidden = false;
+song.src = "song.mp3";
+const play = () => song.play().then(() => btn.textContent = "🔊").catch(() => {});
+btn.onclick = () => { if (song.paused) play(); else { song.pause(); btn.textContent = "🔈"; } };
+
+$("env").onclick = () => { play(); $("intro").classList.add("opening","gone"); setTimeout(() => burst(innerWidth/2, innerHeight/3), 1300); };
+
+// tap a card to flip it
+deck.addEventListener("click", e => { if (!e.target.closest("button")) e.target.closest(".flip")?.classList.toggle("flipped"); });
+deck.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("flip")) { e.preventDefault(); e.target.classList.toggle("flipped"); } });
+
+// tap anywhere on a slide for a floating heart
+deck.addEventListener("click", e => {
+  if (e.target.closest("button")) return;
+  const h = document.createElement("div");
+  h.className = "heart"; h.textContent = ["🤍","🧡","✨"][Math.random()*3|0];
+  h.style.left = e.clientX-10+"px"; h.style.top = e.clientY-20+"px";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 1300);
+});
+
+// warm floating lights and fireworks
+const bg = $("embers").getContext("2d"), fx = $("sparks").getContext("2d");
+function size(){ for (const c of [$("embers"), $("sparks")]) { c.width = innerWidth; c.height = innerHeight; } }
+addEventListener("resize", size); size();
+const dots = Array.from({length:45}, () => ({x:Math.random(), y:Math.random(), r:1+Math.random()*3, v:.0004+Math.random()*.0009}));
+let sparks = [];
+function burst(x,y){
+  const hue = 10 + Math.random()*40;
+  for (let i=0;i<70;i++){ const a = Math.random()*6.28, s = 1+Math.random()*4; sparks.push({x,y,dx:Math.cos(a)*s,dy:Math.sin(a)*s,life:1,hue}); }
+}
+function show(){ for (let i=0;i<7;i++) setTimeout(() => burst(innerWidth*(.15+Math.random()*.7), innerHeight*(.1+Math.random()*.4)), i*350); }
+(function frame(t){
+  bg.clearRect(0,0,innerWidth,innerHeight); fx.clearRect(0,0,innerWidth,innerHeight);
+  for (const d of dots){
+    d.y -= d.v; if (d.y < -.02) d.y = 1.02;
+    bg.beginPath(); bg.arc(d.x*innerWidth + Math.sin(t/1500+d.r*9)*12, d.y*innerHeight, d.r, 0, 7);
+    bg.fillStyle = "rgba(255,200,130,.55)"; bg.shadowBlur = 14; bg.shadowColor = "#ffb06a"; bg.fill();
+  }
+  sparks = sparks.filter(p => p.life > 0);
+  for (const p of sparks){
+    p.x += p.dx; p.y += p.dy; p.dy += .04; p.life -= .014;
+    fx.fillStyle = `hsla(${p.hue},100%,72%,${Math.max(p.life,0)})`; fx.fillRect(p.x,p.y,3,3);
+  }
+  requestAnimationFrame(frame);
+})(0);
+</script>
+</body>
+</html>
